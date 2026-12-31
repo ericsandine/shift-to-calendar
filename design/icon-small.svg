@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <!-- Fewer, larger shapes for the toolbar. -->
+  <defs><clipPath id="page"><rect x="0.500" y="1" width="15" height="14.500" rx="2.500"/></clipPath></defs>
+  <g clip-path="url(#page)">
+    <rect width="16" height="16" fill="#ffc94d"/>
+    <path d="M16 4V16H1Z" fill="#1d2f5e"/>
+    <rect width="16" height="4.500" fill="#0b7a80"/>
+  </g>
+  <circle cx="4.600" cy="8" r="1.900" fill="#fff"/>
+  <path d="M11.600 9.200a2.500 2.500 0 1 0 2 3.900a2.300 2.300 0 0 1-2-3.900Z" fill="#fff"/>
+</svg>

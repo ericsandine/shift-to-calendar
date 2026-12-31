@@ -1,0 +1,35 @@
+# To release: raise "version" in package.json, commit, then push a matching tag such as v0.2.0.
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  check:
+    uses: ./.github/workflows/check.yml
+  publish:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+        with: { version: 11.14.0 }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - name: Tag must match package.json
+        run: test "$GITHUB_REF_NAME" = "v$(node -p 'require("./package.json").version')"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm package
+      - run: cd release && sha256sum shifts-to-calendar.zip > shifts-to-calendar.zip.sha256
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" release/shifts-to-calendar.zip release/shifts-to-calendar.zip.sha256 \
+            --verify-tag --title "Shifts to Calendar $GITHUB_REF_NAME" --generate-notes \
+            --notes "**To install:** download \`shifts-to-calendar.zip\` below and follow the [install guide](https://github.com/$GITHUB_REPOSITORY/blob/main/docs/install.md).
+
+          Early test version, not yet tried on a real schedule. Check every shift before relying on it. Google sync is off in this build."

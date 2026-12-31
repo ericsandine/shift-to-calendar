@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Shifts to calendar</title>
+<link rel="stylesheet" href="review.css">
+<link rel="icon" href="icon32.png">
+</head>
+<body>
+<main>
+  <h1>Shifts to calendar</h1>
+  <p id="summary" role="status"></p>
+  <ul id="messages" role="status"></ul>
+
+  <section id="ends" hidden>
+    <h2>When do these shifts end?</h2>
+    <p>The schedule shows paid hours, which usually leave out an unpaid lunch. Check each time once and it will be remembered.</p>
+    <div id="end-rows"></div>
+    <button id="save-ends" class="primary">These end times are right</button>
+  </section>
+
+  <section id="shifts" hidden>
+    <h2 id="shifts-heading" tabindex="-1">Check your shifts</h2>
+    <p>Compare these with your schedule. Only ticked shifts are added.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Add</th><th>Date</th><th>Time</th><th>Code</th><th>Notes</th><th id="status-head" hidden>Google Calendar</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <p><button id="tick-all">Tick all work shifts</button> <span id="count" role="status"></span></p>
+
+    <div class="fields">
+      <label class="field">Name shown on your calendar <input id="title" maxlength="80"></label>
+      <label class="field">Hospital's time zone <select id="zone"></select></label>
+    </div>
+    <p id="zone-note" class="warn" hidden></p>
+
+    <div id="google" hidden>
+      <h2>Add to Google Calendar</h2>
+      <div class="fields">
+        <label class="field">Calendar <select id="calendar"></select></label>
+        <button id="choose">Show my other calendars</button>
+      </div>
+      <p id="calendar-note"></p>
+      <button id="sync" class="primary">Add to Google Calendar</button>
+      <div id="sync-plan" hidden>
+        <p id="sync-text" role="status"></p>
+        <ul id="sync-list"></ul>
+        <button id="apply" class="primary">Make these changes</button>
+      </div>
+    </div>
+
+    <h2 id="file-heading">Add to a calendar with a file</h2>
+    <p>Works with Google, Apple and Outlook calendars. The file cannot update or remove shifts you added before.</p>
+    <button id="download">Download calendar file</button>
+    <details>
+      <summary>How to add the file to Google Calendar</summary>
+      <ol>
+        <li>On a computer, open <a href="https://calendar.google.com/calendar/u/0/r/settings/export" target="_blank" rel="noreferrer">Import and export</a> in Google Calendar and choose the downloaded file.</li>
+        <li>Pick the calendar you want under "Add to calendar", then press Import.</li>
+      </ol>
+      <p>Tip: <a href="https://calendar.google.com/calendar/u/0/r/settings/createcalendar" target="_blank" rel="noreferrer">make a separate "Work shifts" calendar</a> first, so the shifts are easy to delete together.</p>
+    </details>
+  </section>
+
+  <details id="manual">
+    <summary>Type or paste shifts instead</summary>
+    <label class="field">One shift per line, for example "Jan 5 0700-1930"
+      <textarea id="text" rows="6"></textarea></label>
+    <button id="use-text">Use these shifts</button>
+  </details>
+
+  <details id="capture" hidden>
+    <summary>The page was read wrongly, or not at all</summary>
+    <p>This saves the page's layout so the reader can be fixed. Names, numbers and other words are replaced with x and 9. Times, dates and short shift codes stay. Nothing is sent: read it through, then share the file yourself if you are happy with it.</p>
+    <textarea id="capture-text" rows="12" spellcheck="false" aria-label="Redacted page layout"></textarea>
+    <button id="save-capture">Save this layout file</button>
+  </details>
+
+  <footer><p>Everything stays on this computer unless you add shifts to Google Calendar. Not affiliated with any scheduling software company, hospital or Google. <button id="forget">Forget saved settings</button></p></footer>
+</main>
+<script type="module" src="review.js"></script>
+</body>
+</html>

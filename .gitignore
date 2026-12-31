@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-test/
+release/
+test-results/
+playwright-report/
+.env
+# Real page captures may contain personal data. Only reviewed, redacted fixtures go in test/fixtures.
+captures/
+# Local notes that name products or link to their documents. Never commit.
+private/
+*.har

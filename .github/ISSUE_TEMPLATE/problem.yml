@@ -1,0 +1,26 @@
+name: Something went wrong
+description: Shifts were missed, wrong, or not read at all
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Everything here is public.** Do not include schedule screenshots, saved page layouts, names, employee IDs, or the name of your hospital or its scheduling software.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      placeholder: "It found 9 shifts and the page shows 10. The missing one is an overnight shift at the end of the month."
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: Extension version
+      description: Shown under the name on chrome://extensions
+    validations: { required: true }
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Privacy
+      options:
+        - label: I have left out names, IDs, schedule pictures, and hospital and software names
+          required: true

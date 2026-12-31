@@ -1,0 +1,37 @@
+:root { color-scheme: light dark; --bg: light-dark(#fff, #14181c); --ink: light-dark(#16202a, #edf1f4); --line: light-dark(#cfd6dc, #3a444d); --accent: light-dark(#0b5d63, #7fd0d6); --on: light-dark(#fff, #0c1a1c); --warn: light-dark(#8a3b00, #ffb27a); }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+main { max-width: 900px; margin: 0 auto; padding: 32px 20px 64px; }
+h1 { font-size: 32px; line-height: 1.1; margin: 0 0 12px; }
+h2 { font-size: 21px; margin: 32px 0 4px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+td:nth-child(2), td:nth-child(3) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.scroll { overflow-x: auto; }
+input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--accent); }
+input, select, textarea, button { font: inherit; }
+input:not([type=checkbox]), select, textarea { background: transparent; color: inherit; border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+textarea { width: 100%; font-family: ui-monospace, monospace; font-size: 14px; }
+button { min-height: 44px; padding: 8px 16px; border: 1px solid var(--accent); border-radius: 6px; background: transparent; color: var(--accent); cursor: pointer; }
+button.primary { background: var(--accent); color: var(--on); }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.field { display: block; margin: 16px 0; }
+.field input, .field select { display: block; margin-top: 4px; min-height: 44px; width: 100%; }
+.fields { display: flex; flex-wrap: wrap; gap: 0 20px; align-items: end; }
+.fields .field { flex: 1 1 260px; }
+.fields button { margin-bottom: 16px; }
+.link { min-height: 0; border: 0; padding: 0; text-decoration: underline; }
+#sync-plan { margin: 16px 0; }
+#sync-list select { min-height: 44px; max-width: 100%; margin: 6px 0; }
+option { background: var(--bg); color: var(--ink); }
+.end-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+#save-ends { margin-top: 12px; }
+.warn { color: var(--warn); }
+details { margin-top: 24px; }
+summary { cursor: pointer; font-weight: 600; }
+a { color: var(--accent); }
+footer { margin-top: 40px; border-top: 1px solid var(--line); font-size: 14px; }
+footer button { min-height: 32px; padding: 2px 10px; }
+td:nth-child(4) { white-space: nowrap; }

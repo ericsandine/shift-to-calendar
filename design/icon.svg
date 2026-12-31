@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- A calendar page, half day and half night. 48px and up. -->
+  <defs><clipPath id="page"><rect x="12" y="20" width="104" height="96" rx="18"/></clipPath></defs>
+  <g clip-path="url(#page)">
+    <rect x="12" y="20" width="104" height="96" fill="#ffc94d"/>
+    <path d="M116 40V116H12Z" fill="#1d2f5e"/>
+    <rect x="12" y="20" width="104" height="24" fill="#0b7a80"/>
+  </g>
+  <g fill="#0b7a80" stroke="#fff" stroke-width="4"><rect x="34" y="10" width="12" height="22" rx="6"/><rect x="82" y="10" width="12" height="22" rx="6"/></g>
+  <circle cx="41" cy="68" r="12" fill="#fff"/>
+  <path d="M91 78a16 16 0 1 0 12 25a13.500 13.500 0 0 1-12-25Z" fill="#fff"/>
+</svg>
